@@ -48,7 +48,31 @@ const INJECTED_CSS = `
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
-  .marquee-track  { animation: marquee 30s linear infinite; }
+  .marquee-track   { animation: marquee 32s linear infinite; }
+  .marquee-track-r  { animation: marqueeR 32s linear infinite; }
+  @keyframes marqueeR {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+  .logo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 36px;
+    height: 72px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+  }
+  .logo-pill:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+  }
   .wave-bar       { animation: waveBar 0.9s ease-in-out infinite; }
   .float-y        { animation: floatY 3.8s ease-in-out infinite; }
   .pulse-ring     { animation: pulseRing 2s ease-out infinite; }
@@ -215,7 +239,7 @@ const FAQS = [
   { q: "How is Voice Rabbitt different from a call center or IVR?", a: "Unlike a scripted IVR, Voice Rabbitt's voice agent holds natural, human-like conversations, understands context, and adapts in real time — closer to a trained employee than a phone tree." },
   { q: "Which industries is the AI voice agent built for?", a: "Voice Rabbitt is used across sales and growth, customer support, healthcare, banking, insurance, logistics, retail, and hospitality — each with tailored workflows for that industry." },
   { q: "Can I use Voice Rabbitt as an AI voice agent for customer service specifically?", a: "Yes. Voice Rabbitt is widely deployed as an AI voice agent for customer service — handling inbound support, FAQs, escalations, and follow-ups around the clock." },
-  { q: "Can I try it before I commit to anything?", a: "Yes. Voice Rabbitt offers a free 1-minute live workflow demo directly on the site, plus 10 minutes of free credit on signup — no credit card required to start." },
+  { q: "Can I try it before I commit to anything?", a: "Yes. Voice Rabbitt offers a free 1-minute live workflow demo directly on the site — you can see the platform in action before committing to anything." },
   { q: "How long does it take to deploy an AI voice agent?", a: "Most teams design, train, and go live with their first voice agent within minutes to a few hours — no engineering resources required." },
   { q: "Is Voice Rabbitt secure enough for regulated industries like healthcare and banking?", a: "Voice Rabbitt's AI voice platform is built with enterprise-grade encryption and access controls in mind for regulated use cases. Contact us for specific certification details." },
   { q: "Does Voice Rabbitt integrate with my existing CRM and calendar?", a: "Voice Rabbitt supports native CRM and calendar sync alongside open APIs and webhooks for custom setups. Contact us for the full list of confirmed integration partners." },
@@ -233,7 +257,138 @@ const ANALYTICS_DATA = [
   { name: "Sun", calls: 70, resolved: 68 },
 ];
 
-const MARQUEE_LOGOS = ["Razorpay", "Samsung", "Salesforce", "HubSpot", "Zoho", "Shopify", "Microsoft", "Google", "Stripe", "Twilio"];
+const ROW1_LOGOS = ["Shopify", "WiX", "YES BANK", "Myntra", "Blackberrys", "Payoneer", "Pepsi", "Target"];
+const ROW2_LOGOS = ["Pinterest", "Woodland", "McCafe", "Lenovo", "HSBC", "Shopify", "WiX", "YES BANK"];
+
+function BrandLogo({ name }: { name: string }) {
+  if (name === "Lenovo") {
+    return (
+      <svg viewBox="0 0 100 30" width="85" height="26" className="block">
+        <rect width="100" height="30" rx="3" fill="#E2231A" />
+        <text x="50" y="21" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="15" fill="#FFF" textAnchor="middle" letterSpacing="-0.5">lenovo</text>
+      </svg>
+    );
+  }
+  if (name === "HSBC") {
+    return (
+      <svg viewBox="0 0 120 30" width="110" height="26" className="block">
+        <polygon points="2,15 12,5 12,25" fill="#DB0011" />
+        <polygon points="30,15 20,5 20,25" fill="#DB0011" />
+        <polygon points="12,5 20,5 16,12.5" fill="#DB0011" />
+        <polygon points="12,25 20,25 16,17.5" fill="#DB0011" />
+        <text x="38" y="22" fontFamily="'Times New Roman', Times, serif" fontWeight="bold" fontSize="21" fill="#000000" letterSpacing="0.5">HSBC</text>
+      </svg>
+    );
+  }
+  if (name === "Shopify") {
+    return (
+      <svg viewBox="0 0 120 30" width="115" height="26" className="block">
+        <path d="M12,9 C12,5 17,5 17,9" stroke="#95BF47" strokeWidth="2" fill="none" />
+        <path d="M8,9 L21,7 L24,25 L5,25 Z" fill="#95BF47" />
+        <path d="M12,12 Q15.5,12 15.5,14 Q15.5,16 12,17.5 Q9.5,18.5 9.5,20.5 Q9.5,22.5 13.5,22.5" stroke="#FFF" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <text x="30" y="21" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold" fontSize="18" fill="#000" letterSpacing="-0.5">shopify</text>
+      </svg>
+    );
+  }
+  if (name === "WiX") {
+    return (
+      <svg viewBox="0 0 70 30" width="65" height="26" className="block">
+        <text x="2" y="23" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="26" fill="#000" letterSpacing="-1">WiX</text>
+      </svg>
+    );
+  }
+  if (name === "YES BANK") {
+    return (
+      <svg viewBox="0 0 110 30" width="100" height="26" className="block">
+        <rect x="2" y="2" width="72" height="26" rx="2" fill="#005A9C" />
+        <text x="38" y="14" fontFamily="sans-serif" fontWeight="bold" fontSize="9" fill="#FFFFFF" textAnchor="middle">YES</text>
+        <rect x="2" y="16" width="72" height="12" rx="1" fill="#003566" />
+        <text x="38" y="24" fontFamily="sans-serif" fontWeight="bold" fontSize="7" fill="#FFFFFF" textAnchor="middle">BANK</text>
+        <line x1="12" y1="26" x2="36" y2="4" stroke="#EE1C25" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === "Myntra") {
+    return (
+      <svg viewBox="0 0 40 30" width="36" height="26" className="block">
+        <path d="M4,25 L4,5 L11,5 L17,14 L11,25 Z" fill="#E71C58" />
+        <path d="M30,25 L30,5 L23,5 L17,14 L23,25 Z" fill="#F26822" />
+        <path d="M11,5 L17,14 L23,5 Z" fill="#9C27B0" opacity="0.85" />
+      </svg>
+    );
+  }
+  if (name === "Blackberrys") {
+    return (
+      <svg viewBox="0 0 140 30" width="130" height="26" className="block">
+        <path d="M12,5 C10,8 6,7 3,10 C7,10 10,12 12,15 C14,12 17,10 21,10 C18,7 14,8 12,5" fill="#1a1a1a" />
+        <path d="M12,15 L9,18 L12,21 L15,18 Z" fill="#1a1a1a" />
+        <text x="27" y="20" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="11" fill="#1a1a1a" letterSpacing="0.8">BLACKBERRYS</text>
+      </svg>
+    );
+  }
+  if (name === "Payoneer") {
+    return (
+      <svg viewBox="0 0 115 30" width="110" height="26" className="block">
+        <circle cx="14" cy="15" r="9" fill="#FF4800" />
+        <circle cx="14" cy="15" r="5" fill="#FFFFFF" />
+        <circle cx="16" cy="13" r="2.5" fill="#FF4800" />
+        <text x="28" y="21" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold" fontSize="17" fill="#1a1a1a" letterSpacing="-0.5">Payoneer</text>
+      </svg>
+    );
+  }
+  if (name === "Pepsi") {
+    return (
+      <svg viewBox="0 0 95 30" width="90" height="26" className="block">
+        <g transform="translate(0, 3)">
+          <path d="M12,0 A12,12 0 0,1 24,12 C18,12 14,8 8,10 C4,11 1,12 0,12 A12,12 0 0,1 12,0 Z" fill="#E31B23" />
+          <path d="M0,12 A12,12 0 0,0 12,24 A12,12 0 0,0 24,12 C20,14 16,15 12,14 C6,12 4,9 0,12 Z" fill="#004B93" />
+        </g>
+        <text x="28" y="20" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="16" fill="#004B93" fontStyle="italic">PEPSI</text>
+      </svg>
+    );
+  }
+  if (name === "Target") {
+    return (
+      <svg viewBox="0 0 100 30" width="95" height="26" className="block">
+        <circle cx="15" cy="15" r="12" fill="#E81726" />
+        <circle cx="15" cy="15" r="8" fill="#f8fafc" />
+        <circle cx="15" cy="15" r="4" fill="#E81726" />
+        <text x="34" y="19" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="11" fill="#E81726" letterSpacing="0.2">TARGET</text>
+      </svg>
+    );
+  }
+  if (name === "Pinterest") {
+    return (
+      <svg viewBox="0 0 115 30" width="110" height="26" className="block">
+        <circle cx="15" cy="15" r="11" fill="#BD081C" />
+        <path d="M15,5 C10.5,5 7.5,7.7 7.5,12.2 C7.5,14 8.4,15.8 10.2,16.7 C10.2,16.7 10.2,16.7 10.2,16.7 C10.2,16.7 10.2,15.8 10.2,15.8 C10.2,14.9 10.2,14.9 10.2,14 C9.7,13.5 9.3,12.6 9.3,11.7 C9.3,8.6 11.5,6.4 14.6,6.4 C17.3,6.4 19.1,8.1 19.1,10.4 C19.1,13.1 17.8,15.3 15.6,15.3 C14.7,15.3 13.8,14.4 14.3,13 C14.7,11.7 15.6,10 15.6,8.6 C15.6,7.7 14.7,6.8 13.8,6.8 C12.5,6.8 11.6,8.1 11.6,9.9 C11.6,10.8 12.1,11.7 12.5,12.2 L11.2,17.5 C10.8,19.7 11.2,21.9 11.2,21.9 C11.2,21.9 11.7,21.9 12.1,20.5 C12.1,20.1 13.4,14.9 13.4,14.9 C13.9,15.8 14.8,16.2 15.7,16.2 C18.4,16.2 21.1,13.5 21.1,10.4 C21.1,7.3 18.4,5 14.9,5" fill="#FFF" />
+        <text x="32" y="21" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold" fontSize="16" fill="#BD081C" letterSpacing="-0.5">Pinterest</text>
+      </svg>
+    );
+  }
+  if (name === "Woodland") {
+    return (
+      <svg viewBox="0 0 120 30" width="115" height="26" className="block">
+        <rect width="120" height="30" rx="3" fill="#005A36" />
+        <g transform="translate(4, 2)">
+          <path d="M12,2 L4,10 L9,10 L9,16 L15,16 L15,10 L20,10 Z" fill="#FFF" />
+          <line x1="12" y1="16" x2="12" y2="21" stroke="#FFF" strokeWidth="2.5" />
+        </g>
+        <text x="30" y="19" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="11" fill="#FFF" letterSpacing="0.8">WOODLAND</text>
+      </svg>
+    );
+  }
+  if (name === "McCafe") {
+    return (
+      <svg viewBox="0 0 95 30" width="90" height="26" className="block">
+        <rect width="95" height="30" rx="3" fill="#000" />
+        <text x="47" y="20" fontFamily="Georgia, serif" fontStyle="italic" fontWeight="bold" fontSize="14" fill="#FFBC0D" textAnchor="middle">McCafe</text>
+      </svg>
+    );
+  }
+  return null;
+}
+
 
 // ─── HOOKS ────────────────────────────────────────────────────────────────────
 function useInView(threshold = 0.12) {
@@ -263,7 +418,14 @@ function PrimaryBtn({ children, href, onClick, className = "" }: {
   children: React.ReactNode; href?: string; onClick?: () => void; className?: string;
 }) {
   const cls = `inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-btn text-white font-bold text-sm ${className}`;
-  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{children}</a>;
+  if (href) {
+    const isAnchor = href.startsWith("#");
+    return (
+      <a href={href} target={isAnchor ? undefined : "_blank"} rel={isAnchor ? undefined : "noopener noreferrer"} className={cls}>
+        {children}
+      </a>
+    );
+  }
   return <button onClick={onClick} className={cls}>{children}</button>;
 }
 
@@ -271,7 +433,14 @@ function OutlineBtn({ children, href, onClick, className = "" }: {
   children: React.ReactNode; href?: string; onClick?: () => void; className?: string;
 }) {
   const cls = `inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-[#1a1a1a] text-[#1a1a1a] font-bold text-sm outline-btn bg-transparent ${className}`;
-  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{children}</a>;
+  if (href) {
+    const isAnchor = href.startsWith("#");
+    return (
+      <a href={href} target={isAnchor ? undefined : "_blank"} rel={isAnchor ? undefined : "noopener noreferrer"} className={cls}>
+        {children}
+      </a>
+    );
+  }
   return <button onClick={onClick} className={cls}>{children}</button>;
 }
 
@@ -307,7 +476,7 @@ function Navbar({ onBook }: { onBook: () => void }) {
 
   return (
     <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-lg shadow-sm border-b border-[#dcecff]" : "bg-white/80 backdrop-blur-md"}`}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+      <div className="max-w-7xl mx-auto px-8 flex items-center justify-between h-[72px]">
         <a href="#top" className="flex items-center gap-2.5">
           <ImageWithFallback src={logoImg} alt="Voice Rabbitt AI Logo" className="w-8 h-8 object-contain" />
           <span className="font-extrabold text-base text-[#0e061d] tracking-tight">
@@ -322,9 +491,6 @@ function Navbar({ onBook }: { onBook: () => void }) {
           ))}
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={onBook} className="hidden md:inline text-[#061735] hover:text-[#0e061d] transition-colors text-sm font-medium">
-            Book a Meeting
-          </button>
           <PrimaryBtn onClick={onBook} className="px-4 py-2 text-xs">
             Book a Meeting
           </PrimaryBtn>
@@ -373,7 +539,7 @@ function HeroSection({ onBook }: { onBook: () => void }) {
               <Label>AI Voice Agent Platform</Label>
             </motion.div>
 
-            <h1 className="text-5xl lg:text-6xl font-extrabold text-[#0e061d] leading-[1.12] mt-5 mb-4">
+            <h1 className="text-4xl lg:text-5xl font-extrabold text-[#0e061d] leading-[1.12] mt-5 mb-4">
               {words.map((w, i) => (
                 <motion.span key={w} className="inline-block mr-2"
                   initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
@@ -383,7 +549,7 @@ function HeroSection({ onBook }: { onBook: () => void }) {
               ))}
             </h1>
 
-            <motion.h2 className="text-xl lg:text-2xl font-bold mb-5 leading-snug"
+            <motion.h2 className="text-2xl lg:text-3xl font-bold mb-5 leading-snug"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }}>
               <span className="gradient-text">The AI Voice Agent That Answers, Qualifies & Converts</span>
               <span className="text-[#0e061d]"> — 24/7.</span>
@@ -416,7 +582,7 @@ function HeroSection({ onBook }: { onBook: () => void }) {
               <PrimaryBtn onClick={onBook}>
                 Book a Meeting <ArrowRight size={15} />
               </PrimaryBtn>
-              <OutlineBtn onClick={onBook}>Get Pricing</OutlineBtn>
+              <OutlineBtn href="#pricing">Get Pricing</OutlineBtn>
             </motion.div>
 
             <motion.div className="flex flex-wrap items-center gap-3 text-xs text-[#52617a]"
@@ -425,8 +591,7 @@ function HeroSection({ onBook }: { onBook: () => void }) {
                 {[...Array(5)].map((_, i) => <Star key={i} size={11} className="text-amber-400 fill-amber-400" />)}
                 <span className="ml-1">Trusted by businesses worldwide</span>
               </span>
-              <span>· No Credit Card</span>
-              <span>· 10 Min Free Credit</span>
+
               <span>· Deploy in Minutes</span>
             </motion.div>
           </div>
@@ -701,15 +866,30 @@ function HeroSection({ onBook }: { onBook: () => void }) {
         </div>
       </div>
 
-      {/* Marquee */}
-      <div className="mt-14 border-t border-[#dcecff] py-6 overflow-hidden">
-        <p className="text-center text-[10px] text-[#52617a] uppercase tracking-[0.2em] mb-5 font-semibold">
+      {/* Logo Marquee Strip — 2 rows/layers */}
+      <div className="mt-14 overflow-hidden" style={{ background: "#0a1628", padding: "40px 0" }}>
+        <p className="text-center text-[10px] tracking-[0.22em] uppercase font-bold mb-8" style={{ color: "rgba(255,255,255,0.3)" }}>
           Trusted by growing businesses worldwide
         </p>
+
+        {/* Row 1 — Scrolls Left */}
+        <div className="relative overflow-hidden mb-4">
+          <div className="marquee-track flex items-center" style={{ width: "300%", gap: "30px" }}>
+            {[...ROW1_LOGOS, ...ROW1_LOGOS, ...ROW1_LOGOS].map((name, i) => (
+              <div key={i} className="logo-pill">
+                <BrandLogo name={name} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2 — Scrolls Right */}
         <div className="relative overflow-hidden">
-          <div className="marquee-track flex items-center gap-14 whitespace-nowrap" style={{ width: "200%" }}>
-            {[...MARQUEE_LOGOS, ...MARQUEE_LOGOS].map((logo, i) => (
-              <span key={i} className="text-lg font-extrabold text-[#89c9ff] flex-shrink-0 tracking-wide">{logo}</span>
+          <div className="marquee-track-r flex items-center" style={{ width: "300%", gap: "30px" }}>
+            {[...ROW2_LOGOS, ...ROW2_LOGOS, ...ROW2_LOGOS].map((name, i) => (
+              <div key={i} className="logo-pill">
+                <BrandLogo name={name} />
+              </div>
             ))}
           </div>
         </div>
@@ -967,8 +1147,22 @@ function LiveDemoSection() {
                       <div key={i} className={`flex ${isAI ? "justify-start" : "justify-end"}`}>
                         <div className={`max-w-[84%] rounded-2xl px-3 py-2 text-[11px] leading-relaxed ${isAI ? "bg-white/10 text-white/90 rounded-tl-none" : "text-white rounded-tr-none"}`}
                           style={!isAI ? { background: "#1a1a1a" } : {}}>
-                          <span className="block text-[9px] opacity-50 mb-0.5">{isAI ? "AI Agent" : "Customer"}</span>
-                          {text}
+                          <span className="block text-[9px] opacity-50 mb-0.5">{isAI ? "AI Agent (Voice)" : "Customer"}</span>
+                          <div>{text}</div>
+                          {isAI && (
+                            <div className="mt-2 flex items-center gap-1.5 opacity-60">
+                              <span className="text-[8px] text-white/50">Voice response</span>
+                              <div className="flex gap-0.5 items-center h-3">
+                                {[3, 5, 2, 7, 4, 6, 2, 5, 3].map((h, idx) => (
+                                  <div
+                                    key={idx}
+                                    className="w-0.5 bg-[#89c9ff] rounded-full"
+                                    style={{ height: `${h}px` }}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
@@ -978,9 +1172,36 @@ function LiveDemoSection() {
                     <div className={`flex ${currentMsg.ai ? "justify-start" : "justify-end"}`}>
                       <div className={`max-w-[84%] rounded-2xl px-3 py-2 text-[11px] leading-relaxed ${currentMsg.ai ? "bg-white/10 text-white/90 rounded-tl-none" : "text-white rounded-tr-none"}`}
                         style={currentMsg.user ? { background: "#1a1a1a" } : {}}>
-                        <span className="block text-[9px] opacity-50 mb-0.5">{currentMsg.ai ? "AI Agent" : "Customer"}</span>
-                        {display}
-                        {typing && <span className="inline-block w-0.5 h-3 bg-white/60 ml-0.5 align-middle" style={{ animation: "cursor 0.7s infinite" }} />}
+                        <span className="block text-[9px] opacity-50 mb-0.5">{currentMsg.ai ? "AI Agent (Speaking)" : "Customer"}</span>
+                        <div>
+                          {display}
+                          {typing && <span className="inline-block w-0.5 h-3 bg-white/60 ml-0.5 align-middle" style={{ animation: "cursor 0.7s infinite" }} />}
+                        </div>
+                        {currentMsg.ai && (
+                          <div className="mt-2 flex items-center gap-1.5">
+                            <span className="text-[8px] text-[#89c9ff] animate-pulse">Speaking:</span>
+                            <div className="flex gap-0.5 items-center h-3">
+                              {[...Array(12)].map((_, idx) => (
+                                <motion.div
+                                  key={idx}
+                                  className="w-0.5 bg-[#89c9ff] rounded-full"
+                                  initial={{ height: 2 }}
+                                  animate={{
+                                    height: typing
+                                      ? [2, 3 + Math.random() * 12, 3 + Math.random() * 6, 2]
+                                      : 2,
+                                  }}
+                                  transition={{
+                                    duration: 1,
+                                    repeat: Infinity,
+                                    delay: idx * 0.05,
+                                    ease: "easeInOut",
+                                  }}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}
@@ -1195,7 +1416,7 @@ function HowItWorksSection() {
               Deploy Your <span className="gradient-text">AI Voice Agent</span><br />In Minutes, Not Months.
             </h2>
             <p className="text-[#061735] leading-relaxed mb-10 max-w-md">
-              Getting a production-ready <strong>best AI voice agent</strong> live doesn't need a dev team or a six-week rollout. Start with 10 minutes of free credit and go from setup to live calls in one sitting.
+              Getting a production-ready <strong>best AI voice agent</strong> live doesn't need a dev team or a six-week rollout. Go from setup to live calls in one sitting.
             </p>
 
             <div className="relative">
@@ -1256,8 +1477,7 @@ function HowItWorksSection() {
 
               <div className="mt-2 rounded-2xl p-4 text-center border border-[#0162ff]/20"
                 style={{ background: "#f7fbff" }}>
-                <p className="text-[#0162ff] font-extrabold text-sm">🎁 10 Minutes Free Credit on Signup</p>
-                <p className="text-[#061735] text-xs mt-0.5">No credit card · No engineering · Live in minutes</p>
+                <p className="text-[#061735] text-xs mt-0.5">No engineering needed · Live in minutes</p>
               </div>
             </div>
           </div>
@@ -1274,7 +1494,7 @@ function TrustSection() {
   return (
     <section className="py-24 bg-[#f8fbff]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div ref={ref}>
             <Label>Enterprise Trust</Label>
             <h2 className="text-4xl font-extrabold text-[#0e061d] mt-5 mb-4 leading-tight">
@@ -1459,13 +1679,13 @@ function FAQSection({ onBook }: { onBook: () => void }) {
               <PrimaryBtn onClick={onBook}>
                 Book a Meeting <ArrowRight size={15} />
               </PrimaryBtn>
-              <OutlineBtn onClick={onBook}>Get Pricing</OutlineBtn>
+              <OutlineBtn href="#pricing">Get Pricing</OutlineBtn>
               <button onClick={onBook}
                 className="text-[#0162ff] text-sm font-bold hover:underline underline-offset-2">
                 Send Details →
               </button>
             </div>
-            <p className="text-[#52617a] text-xs mt-6">No Credit Card Required · 10 Minutes Free Credit · Deploy in Minutes</p>
+            <p className="text-[#52617a] text-xs mt-6">Deploy in Minutes</p>
           </div>
         </div>
       </div>
@@ -1474,9 +1694,10 @@ function FAQSection({ onBook }: { onBook: () => void }) {
 }
 
 // ─── LEAD FORM MODAL ──────────────────────────────────────────────────────────
+// ─── LEAD FORM MODAL ──────────────────────────────────────────────────────────
 function LeadFormModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", company: "", email: "", website: "", phone: "", domain: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", website: "", phone: "", findUs: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1488,75 +1709,141 @@ function LeadFormModal({ open, onClose }: { open: boolean; onClose: () => void }
 
   if (!open) return null;
 
-  const fields = [
-    { label: "Name", key: "name", type: "text", placeholder: "Full name" },
-    { label: "Company", key: "company", type: "text", placeholder: "Company name" },
-    { label: "Email", key: "email", type: "email", placeholder: "Work email" },
-    { label: "Website", key: "website", type: "url", placeholder: "https://yourcompany.com" },
-    { label: "Phone", key: "phone", type: "tel", placeholder: "Phone number" },
-    { label: "Domain", key: "domain", type: "text", placeholder: "Industry / use case" },
-  ];
-
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#eaf5ff]/80 backdrop-blur-md"
       onClick={onClose}>
       <motion.div
-        className="relative w-full max-w-5xl overflow-hidden rounded-[34px] border border-[#d7eaff] bg-white shadow-[0_30px_90px_rgba(6,23,53,0.18)]"
-        initial={{ opacity: 0, scale: 0.94, y: 18 }}
+        className="relative w-full max-w-xl overflow-hidden rounded-[28px] border border-[#d7eaff] bg-white shadow-[0_25px_70px_rgba(6,23,53,0.15)]"
+        initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 24 }}
         onClick={e => e.stopPropagation()}>
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_18%_0%,rgba(137,201,255,0.28),transparent_34%),radial-gradient(circle_at_100%_100%,rgba(1,98,255,0.10),transparent_30%)]" />
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_18%_0%,rgba(137,201,255,0.2),transparent_34%),radial-gradient(circle_at_100%_100%,rgba(1,98,255,0.06),transparent_30%)]" />
         <button onClick={onClose}
-          className="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-white/80 border border-[#dcecff] flex items-center justify-center text-[#52617a] hover:text-[#0e061d] hover:bg-[#f7fbff] transition-all"
+          className="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-white/80 border border-[#dcecff] flex items-center justify-center text-[#52617a] hover:text-[#0e061d] hover:bg-[#f7fbff] transition-all"
           aria-label="Close form">
-          <X size={22} />
+          <X size={18} />
         </button>
 
-        <div className="relative p-6 sm:p-10">
+        <div className="relative p-6 sm:p-8">
           {submitted ? (
-            <div className="text-center py-16">
-              <div className="w-16 h-16 rounded-full bg-[#e8f4ff] flex items-center justify-center mx-auto mb-5 border border-[#bfe0ff]">
-                <Check size={28} className="text-[#0162ff]" />
+            <div className="text-center py-12">
+              <div className="w-14 h-14 rounded-full bg-[#e8f4ff] flex items-center justify-center mx-auto mb-4 border border-[#bfe0ff]">
+                <Check size={24} className="text-[#0162ff]" />
               </div>
-              <h3 className="text-3xl font-extrabold text-[#0e061d] mb-2">Request received</h3>
-              <p className="text-[#061735] text-base">Our team will contact you shortly to book your meeting.</p>
+              <h3 className="text-2xl font-extrabold text-[#0e061d] mb-2">Request received</h3>
+              <p className="text-[#061735] text-sm">Our team will contact you shortly to book your meeting.</p>
             </div>
           ) : (
             <>
-              <div className="mb-9 pr-12">
-                <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0e061d] leading-tight">Book your free AI voice agent meeting</h3>
-                <p className="text-[#52617a] text-lg mt-3 max-w-2xl leading-relaxed">
+              <div className="mb-6 pr-10">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0e061d] leading-tight">Book your free AI voice agent meeting</h3>
+                <p className="text-[#52617a] text-sm mt-2 max-w-xl leading-relaxed">
                   Share your details and we will schedule a focused walkthrough for your business use case.
                 </p>
               </div>
 
               <form onSubmit={handleSubmit}>
-                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
-                  {fields.map(field => (
-                    <div key={field.key}>
-                      <label className="text-[13px] font-extrabold text-[#52617a] tracking-[0.22em] uppercase block mb-3">
-                        {field.label} <span className="text-red-500">*</span>
-                      </label>
-                      <input
+                <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4">
+                  <div>
+                    <label className="text-[10px] font-extrabold text-[#52617a] tracking-[0.2em] uppercase block mb-1.5">
+                      Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      value={form.name}
+                      onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                      placeholder="Full name"
+                      className="w-full h-12 px-5 rounded-2xl border border-[#c9dff8] bg-[#fbfdff] text-[#0e061d] text-base focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all placeholder:text-[#7b879a]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-extrabold text-[#52617a] tracking-[0.2em] uppercase block mb-1.5">
+                      Company <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      value={form.company}
+                      onChange={e => setForm(f => ({ ...f, company: e.target.value }))}
+                      placeholder="Company name"
+                      className="w-full h-12 px-5 rounded-2xl border border-[#c9dff8] bg-[#fbfdff] text-[#0e061d] text-base focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all placeholder:text-[#7b879a]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-extrabold text-[#52617a] tracking-[0.2em] uppercase block mb-1.5">
+                      Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      value={form.email}
+                      onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                      placeholder="Work email"
+                      className="w-full h-12 px-5 rounded-2xl border border-[#c9dff8] bg-[#fbfdff] text-[#0e061d] text-base focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all placeholder:text-[#7b879a]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-extrabold text-[#52617a] tracking-[0.2em] uppercase block mb-1.5">
+                      Website <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      type="url"
+                      value={form.website}
+                      onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
+                      placeholder="https://yourcompany.com"
+                      className="w-full h-12 px-5 rounded-2xl border border-[#c9dff8] bg-[#fbfdff] text-[#0e061d] text-base focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all placeholder:text-[#7b879a]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-extrabold text-[#52617a] tracking-[0.2em] uppercase block mb-1.5">
+                      Phone <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      type="tel"
+                      value={form.phone}
+                      onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+                      placeholder="Phone number"
+                      className="w-full h-12 px-5 rounded-2xl border border-[#c9dff8] bg-[#fbfdff] text-[#0e061d] text-base focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all placeholder:text-[#7b879a]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-extrabold text-[#52617a] tracking-[0.2em] uppercase block mb-1.5">
+                      How Did You Find Us <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
                         required
-                        type={field.type}
-                        value={(form as any)[field.key]}
-                        onChange={e => setForm(f => ({ ...f, [field.key]: e.target.value }))}
-                        placeholder={field.placeholder}
-                        className="w-full h-16 px-6 rounded-3xl border border-[#c9dff8] bg-[#fbfdff] text-[#0e061d] text-lg focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all placeholder:text-[#7b879a]"
-                      />
+                        value={form.findUs}
+                        onChange={e => setForm(f => ({ ...f, findUs: e.target.value }))}
+                        className={`w-full h-12 px-5 pr-10 rounded-2xl border border-[#c9dff8] bg-[#fbfdff] text-base appearance-none focus:outline-none focus:border-[#0162ff] focus:ring-4 focus:ring-[#0162ff]/10 transition-all cursor-pointer ${form.findUs === "" ? "text-[#7b879a]" : "text-[#0e061d]"}`}
+                      >
+                        <option value="" disabled hidden className="text-[#7b879a]">Select an option</option>
+                        <option value="Google" className="text-[#0e061d]">Google</option>
+                        <option value="LinkedIn" className="text-[#0e061d]">LinkedIn</option>
+                        <option value="YouTube" className="text-[#0e061d]">YouTube</option>
+                        <option value="Webinar / Event" className="text-[#0e061d]">Webinar / Event</option>
+                        <option value="Partner / Referral" className="text-[#0e061d]">Partner / Referral</option>
+                        <option value="Newsletter" className="text-[#0e061d]">Newsletter</option>
+                        <option value="Other" className="text-[#0e061d]">Other</option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#52617a]">
+                        <ChevronDown size={18} />
+                      </div>
                     </div>
-                  ))}
+                  </div>
                 </div>
 
                 <button type="submit"
-                  className="w-full h-16 rounded-full font-extrabold text-lg gradient-btn text-white mt-8">
+                  className="w-full h-12 rounded-full font-extrabold text-base gradient-btn text-white mt-6">
                   Send →
                 </button>
 
-                <p className="text-center text-sm text-[#52617a] leading-relaxed mt-5">
-                  No credit card required · We will only use your details to schedule your Voice Rabbitt meeting.
+                <p className="text-center text-xs text-[#52617a] leading-relaxed mt-4">
+                  We will only use your details to schedule your Voice Rabbitt meeting.
                 </p>
               </form>
             </>
